@@ -209,7 +209,7 @@ class AppConfig(QConfig):
     # -- Tools --
     searchProvider = OptionsConfigItem(
         "Tools", "SearchProvider", "bocha",
-        OptionsValidator(["ddg", "bing", "tavily", "brave", "bocha", "keenable", "firecrawl", "tinyfish"]),
+        OptionsValidator(["ddg", "bing", "tavily", "brave", "bocha", "keenable", "firecrawl", "searchapi", "tinyfish"]),
     )
     toolWorkspace = ConfigItem("Tools", "Workspace", "")
     saveDir = ConfigItem("Tools", "SaveDir", "")
@@ -283,6 +283,10 @@ class AppConfig(QConfig):
     settingsPage = ConfigItem("Layout", "SettingsPage", 0)
     canvasEditorGeometry = ConfigItem("Layout", "CanvasEditorGeometry", "")
     notesWorkspaceSplitter = ConfigItem("Layout", "NotesWorkspaceSplitter", [260, 800, 340])
+    notesAssistantVisible = ConfigItem(
+        "Layout", "NotesAssistantVisible", True, BoolValidator()
+    )
+    canvasAiVisible = ConfigItem("Layout", "CanvasAiVisible", True, BoolValidator())
     notesWorkspaceState = ConfigItem("Notes", "WorkspaceState", {})
 
     def save(self):
